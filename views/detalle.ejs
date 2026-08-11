@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= videojuego.nombre %></title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <%- include("partials/header") %>
+
+    <main>
+
+        <section>
+
+            <article class="detalle">
+
+                <h2><%= videojuego.nombre %></h2>
+
+                <p>
+                    Género: <%= videojuego.genero %>
+                </p>
+
+                <p>
+                    Precio: $<%= videojuego.precio %>
+                </p>
+
+                <p>
+                    Desarrollador:
+                    <%= videojuego.desarrollador.nombre %>
+                </p>
+
+                <p>
+                    País:
+                    <%= videojuego.desarrollador.pais %>
+                </p>
+
+                <p>
+                    Stock: <%= videojuego.stock %>
+                </p>
+
+                <% if (videojuego.stock > 0) { %>
+
+                    <p>Disponible</p>
+
+                <% } else { %>
+
+                    <p>Agotado</p>
+
+                <% } %>
+
+                <a href="/">
+                    Volver al catálogo
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer") %>
+
+</body>
+
+</html>

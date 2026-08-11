@@ -1,0 +1,43 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+header {
+  padding: 20px;
+  background-color: #222;
+  color: white;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+main {
+  padding: 20px;
+}
+
+.videojuegos {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.videojuego {
+  width: 200px;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+.detalle {
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+footer {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #222;
+  color: white;
+}

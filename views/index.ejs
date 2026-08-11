@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VideoJuegos El Chucho</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <%- include("partials/header") %>
+
+    <main>
+
+        <section>
+
+            <h2>Videojuegos disponibles</h2>
+
+            <div class="videojuegos">
+
+                <% videojuegos.forEach(function(videojuego) { %>
+
+                    <article class="videojuego">
+
+                        <h3><%= videojuego.nombre %></h3>
+
+                        <p>
+                            Género: <%= videojuego.genero %>
+                        </p>
+
+                        <p>
+                            Precio: $<%= videojuego.precio %>
+                        </p>
+
+                        <p>
+                            Desarrollador:
+                            <%= videojuego.desarrollador.nombre %>
+                        </p>
+
+                        <a href="/videojuego/<%= videojuego.id %>">
+                            Ver detalles
+                        </a>
+
+                    </article>
+
+                <% }); %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("partials/footer") %>
+
+</body>
+
+</html>
