@@ -1,71 +1,26 @@
 const express = require("express");
+const mongoose = require("mongoose");
+const conectarDB = require("./config/db");
+const videojuegosRouter = require("./routes/videojuegos");
 
 const app = express();
+app.use(express.json());
+app.use("/api/videojuegos", videojuegosRouter);
 
-app.set("view engine", "ejs");
-app.set("views", "./views");
+async function iniciarServidor() {
+  await conectarDB();
 
-app.use(express.static("public"));
+  app.listen(3000, () => {
+    console.log("Servidor en http://localhost:3000");
+  });
+}
 
-const videojuegos = [
-  {
-    id: 1,
-    nombre: "Minecraft",
-    genero: "Sandbox",
-    precio: 89900,
-    stock: 5,
-    desarrollador: {
-      nombre: "Mojang",
-      pais: "Suecia",
-    },
-  },
-  {
-    id: 2,
-    nombre: "GTA V",
-    genero: "Acción",
-    precio: 120000,
-    stock: 2,
-    desarrollador: {
-      nombre: "Rockstar Games",
-      pais: "Estados Unidos",
-    },
-  },
-  {
-    id: 3,
-    nombre: "Hollow Knight",
-    genero: "Metroidvania",
-    precio: 45000,
-    stock: 0,
-    desarrollador: {
-      nombre: "Team Cherry",
-      pais: "Australia",
-    },
-  },
-  {
-    id: 4,
-    nombre: "FIFA 25",
-    genero: "Deportes",
-    precio: 180000,
-    stock: 8,
-    desarrollador: {
-      nombre: "EA Sports",
-      pais: "Estados Unidos",
-    },
-  },
-];
-
-app.get("/", (req, res) => {
-  res.render("index", { videojuegos });
+iniciarServidor().catch((error) => {
+  console.error("No se pudo iniciar el servidor:", error.message);
+  process.exitCode = 1;
 });
 
-app.get("/videojuego/:id", (req, res) => {
-  const id = Number(req.params.id);
-
-  const videojuego = videojuegos.find((v) => v.id === id);
-
-  res.render("detalle", { videojuego });
-});
-
-app.listen(3000, () => {
-  console.log("Servidor en http://localhost:3000");
+process.on("SIGINT", async () => {
+  await mongoose.connection.close();
+  process.exit(0);
 });
